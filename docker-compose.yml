@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  qdrant-db:
+    image: qdrant/qdrant:latest
+    container_name: riftbound_vector_db
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+
+  agent-core-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: riftbound_agent_core
+    ports:
+      - "8000:8000"
+    environment:
+      - QDRANT_HOST=qdrant-db
+      - QDRANT_PORT=6333
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    depends_on:
+      - qdrant-db
+
+volumes:
+  qdrant_storage:

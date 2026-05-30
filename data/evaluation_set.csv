@@ -1,0 +1,4 @@
+prompt,expected_primary_intent
+"What cards should I add to my tempo deck?","DECK_BUILDING"
+"Is this rare foil card worth selling?","COLLECTIBILITY"
+"Should I sell my Vex now based on market trends?","MARKET_ECONOMY"

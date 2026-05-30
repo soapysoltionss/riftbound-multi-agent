@@ -1,0 +1,6 @@
+{
+  "collection_name": "riftbound_cards",
+  "vector_size": 1536,
+  "distance": "Cos",
+  "hnsw_config": { "m": 16, "ef_construct": 200 }
+}
