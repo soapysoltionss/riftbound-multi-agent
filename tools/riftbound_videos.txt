@@ -1,0 +1,11 @@
+# Riftbound TCG YouTube videos for RAG ingestion
+# One URL per line — add more as you find them
+# Run: .venv/bin/python tools/ingest_youtube.py --file tools/riftbound_videos.txt
+
+# Official UVS Games channel
+https://www.youtube.com/@UVSGames
+
+# Add specific video URLs below, e.g.:
+# https://www.youtube.com/watch?v=EXAMPLE1  # Unleashed meta overview
+# https://www.youtube.com/watch?v=EXAMPLE2  # Irelia deck tech
+# https://www.youtube.com/watch?v=EXAMPLE3  # Tournament coverage

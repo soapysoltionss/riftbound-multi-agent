@@ -19,6 +19,9 @@ class QdrantWrapper:
         # Placeholder: return empty list if client missing
         if not self.client:
             return []
-        # Real code would combine vector and filter-based search here
-        hits = self.client.search(collection_name=collection, query_vector=query_vector, limit=top_k)
-        return hits
+        # Real code would combine vector + payload filter (hybrid) and return structured hits
+        try:
+            hits = self.client.search(collection_name=collection, query_vector=query_vector, limit=top_k)
+            return hits
+        except Exception:
+            return []

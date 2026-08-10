@@ -9,4 +9,5 @@ COPY src/ ./src/
 
 ENV PYTHONPATH=/app
 
-CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Railway injects $PORT at runtime; fall back to 8000 for local Docker
+CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

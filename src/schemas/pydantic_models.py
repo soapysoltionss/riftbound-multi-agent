@@ -14,3 +14,30 @@ class MarketplaceOutput(BaseModel):
     action: Literal["BUY", "SELL", "HOLD"]
     confidence_score: float
     risk_factor: str
+    token_cost_efficiency: Optional[float] = None
+    market_note: Optional[str] = None
+
+
+class CollectibilityOutput(BaseModel):
+    card_id: str
+    rarity_tier: str
+    scarcity_score: float
+    historical_volatility: float
+    evaluation_summary: str
+
+
+class DeckOutput(BaseModel):
+    # Core deck structure (standard legal)
+    legend: Optional[str] = None                     # 1 legend
+    main_deck: Optional[List[str]] = None            # 40 cards with "Nx Name" format
+    battlefields: Optional[List[str]] = None         # exactly 3
+    sideboard: Optional[List[str]] = None            # exactly 8
+    # LLM analysis fields
+    recommended_additions: List[str] = Field(default_factory=list)   # backward compat
+    synergy_score: float = 0.0
+    weakness_analysis: str = ""
+    tactical_guide: str = ""
+    # Source attribution
+    source_deck_url: Optional[str] = None
+    source_player: Optional[str] = None
+    source_rank: Optional[str] = None

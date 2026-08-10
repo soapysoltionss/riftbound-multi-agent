@@ -1,9 +1,8 @@
-fastapi==0.98.0
-uvicorn[standard]==0.22.0
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
 pydantic==2.6.1
-qdrant-client==1.13.2
-langchain==0.0.379
-llama-index==0.9.21
-langgraph==0.1.0
-pytest==7.4.2
 requests==2.31.0
+beautifulsoup4==4.12.3
+lxml==5.2.2
+python-dotenv==1.0.1
+google-genai==1.47.0
